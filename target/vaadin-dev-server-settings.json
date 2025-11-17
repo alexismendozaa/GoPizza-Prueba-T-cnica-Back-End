@@ -1,0 +1,17 @@
+{
+  "frontendFolder": "/Users/Alexis/Documents/gopizza-template/./src/main/frontend",
+  "themeFolder": "themes",
+  "themeResourceFolder": "/Users/Alexis/Documents/gopizza-template/./src/main/frontend/generated/jar-resources",
+  "staticOutput": "/Users/Alexis/Documents/gopizza-template/target/classes/META-INF/VAADIN/webapp/VAADIN/static",
+  "generatedFolder": "generated",
+  "statsOutput": "/Users/Alexis/Documents/gopizza-template/target/classes/META-INF/VAADIN/config",
+  "frontendBundleOutput": "/Users/Alexis/Documents/gopizza-template/target/classes/META-INF/VAADIN/webapp",
+  "devBundleOutput": "/Users/Alexis/Documents/gopizza-template/target/dev-bundle/webapp",
+  "devBundleStatsOutput": "/Users/Alexis/Documents/gopizza-template/target/dev-bundle/config",
+  "jarResourcesFolder": "/Users/Alexis/Documents/gopizza-template/./src/main/frontend/generated/jar-resources",
+  "themeName": "",
+  "clientServiceWorkerSource": "/Users/Alexis/Documents/gopizza-template/target/sw.ts",
+  "pwaEnabled": false,
+  "offlineEnabled": false,
+  "offlinePath": "'offline.html'"
+}

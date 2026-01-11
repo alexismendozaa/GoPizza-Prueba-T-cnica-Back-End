@@ -9,11 +9,11 @@ server:
 spring:
   data:
     mongodb:
-      uri: mongodb://localhost:27027/gopizza
+      uri: mongodb://localhost:27017/gopizza
 
   rabbitmq:
     host: localhost
-    port: 5677
+    port: 5672
     username: admin
     password: admin
 

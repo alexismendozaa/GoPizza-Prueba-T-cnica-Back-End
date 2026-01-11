@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.gopizza.ordering.order.application.create.CreateOrder;
+
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -13,9 +15,11 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class OrderPostController {
 
+    private final CreateOrder createOrder;
+
     @PostMapping
     public ResponseEntity<Void> create(@RequestBody CreateOrderRequest request) {
+        createOrder.execute(request.id(), request.pizzas());
         return ResponseEntity.noContent().build();
     }
-
 }

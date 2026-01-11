@@ -4,16 +4,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
-
 import com.gopizza.shared.domain.order.OrderPizza;
 import com.gopizza.shared.domain.order.OrderStatus;
 
-@Document(collection = "orders")
 public class Order {
 
-    @Id
     private String id;
     private OrderStatus status;
     private List<OrderPizza> pizzas;
@@ -22,12 +17,12 @@ public class Order {
     private Instant completedAt;
 
     public Order(
-            String id,
-            OrderStatus status,
-            List<OrderPizza> pizzas,
-            Instant createdAt,
-            Instant completedAt,
-            double total
+        String id,
+        OrderStatus status,
+        List<OrderPizza> pizzas,
+        Instant createdAt,
+        Instant completedAt,
+        double total
     ) {
         this.id = id;
         this.status = status;
@@ -38,27 +33,26 @@ public class Order {
     }
 
     public static Order create(
-            String id,
-            List<OrderPizza> pizzas
+        String id,
+        List<OrderPizza> pizzas
     ) {
         var total = pizzas.stream().mapToDouble(OrderPizza::price).sum();
         return new Order(
-                id,
-                OrderStatus.PROCESSING,
-                pizzas,
-                Instant.now(),
-                null,
-                total
+            id,
+            OrderStatus.PROCESSING,
+            pizzas,
+            Instant.now(),
+            null,
+            total
         );
     }
-
 
     public void completePizza(String pizzaId) {
         if (isPizzaCompleted(pizzaId)) return;
 
         this.pizzas = this.pizzas.stream()
-                .map(pizza -> pizza.id().equals(pizzaId) ? pizza.complete() : pizza)
-                .toList();
+            .map(pizza -> pizza.id().equals(pizzaId) ? pizza.complete() : pizza)
+            .toList();
 
         complete();
     }
@@ -76,7 +70,6 @@ public class Order {
     public boolean isReadyToComplete() {
         return pizzas.stream().allMatch(OrderPizza::completed);
     }
-
 
     public String id() {
         return id;
@@ -101,4 +94,5 @@ public class Order {
     public double total() {
         return total;
     }
+
 }
